@@ -1,38 +1,45 @@
-# Wordfall — Catch Letters, Spell Words
+# GHOSTWRITER — Don't Finish the Word
 
-[![Wordfall](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
-[![Rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/haidildariell/word-game-v1/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
-[![Reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/haidildariell/word-game-v1/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![make.fun](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/haidildariell/word-game-v1/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/haidildariell/word-game-v1/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
 https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
 
-## How to play
-
-Letters rain down from the top of the screen. Click a falling tile to catch
-it into your word tray (max 8 letters). When your tray spells a real English
-word, click SUBMIT WORD. A valid word scores points — word length times
-letter rarity — the tiles vanish, and valid words in a row build a combo
-multiplier up to x4. A wrong word costs a life, and so does any tile that
-hits the floor. You have 3 lives. Every 120 points the rain falls faster.
-
-## Controls
-
-- Mouse: click a tile to catch it, click a tray letter to throw it back out,
-  click SUBMIT WORD to score.
-- Keyboard: Left/Right pick a column, Enter catches the lowest tile in that
-  column, S submits the word, Backspace drops the last tray letter,
-  R restarts.
+A Ghost-style word duel against an AI. You and the Ghost take turns adding **one
+letter** to a growing fragment. The fragment must always be the start of a real
+English word — and whoever **finishes a word (4+ letters) loses a life**. Three
+lives each. Bluff, trap, and challenge your way to victory.
 
 ## The twist
 
-Wordfall is a word game played like a catch game: the letters you need are
-falling right now, and so are the ones you do not need. Rare letters
-(Q, Z, J, X) pay 8–10 points each but fall just as fast as common ones, so
-every catch is a choice between a safe short word and a risky big one.
+The Ghost sometimes **bluffs**: it plays a letter no English word can follow.
+Spot it and hit **Challenge** — a correct challenge costs the Ghost a life, but
+a wrong one costs yours. And if you play on from an impossible fragment instead
+of challenging, the bluff stands and *you* pay. Every round is a mind game:
+dodge the word, bait the Ghost into finishing it, and never trust a quiet
+letter.
 
-## Run it
+## How to play (10 seconds)
 
-Serve `game/` with any static server and open `index.html` — fully offline,
-no network requests. Screenshot states: `?shot=start|play|end&seed=1`.
+1. Add one letter (click or press A–Z). The fragment must stay a real prefix.
+2. Whoever completes a real word (4+ letters) loses a life.
+3. Think the Ghost bluffed? Hit **Challenge** before playing on.
+4. First to lose all 3 lives loses the match. Streaks count your rounds won.
 
-SPDX-License-Identifier: MIT
+## Controls
+
+- **Letter keys / on-screen keyboard** — play a letter.
+- **Challenge** — call out an impossible fragment.
+- **Hint** — reveals a safe letter (3 per match).
+- **Easy / Normal / Hard** — Ghost difficulty (Hard never bluffs, and hunts traps).
+- **New round / Play again** — restart.
+
+## Notes
+
+- 100% offline: 1,200-word embedded dictionary, no network requests, no libraries.
+- Runs as plain static files: open `game/index.html` or serve with `node serve.ts`.
+
+## License
+
+MIT — see LICENSE.
